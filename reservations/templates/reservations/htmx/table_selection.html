@@ -2,7 +2,7 @@
   <div class="alert alert-warning">Please check your date, time, and party size.</div>
 {% elif available_tables %}
   <!-- Wrap in a standard form -->
-  <form action="{% url 'reservations:saved' %}" method="post">
+  <form action="{% url 'reservations:saved' restaurant_id %}" method="post">
     {% csrf_token %}
     <input type="hidden"
            name="reservation_date"

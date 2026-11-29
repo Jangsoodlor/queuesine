@@ -1,6 +1,8 @@
 # reservations/forms.py
 from datetime import date
+
 from django import forms
+
 from .models import TimeSlot
 
 GUEST_CHOICES = {
@@ -36,3 +38,23 @@ class AvailabilityQueryForm(forms.Form):
             restaurant=restaurant_id
         )
         self.fields["time_slot"].label_from_instance = lambda ts: ts.time_slot
+
+
+class TableSelectionForm(AvailabilityQueryForm):
+    """Step 2: hidden query fields + the chosen table."""
+
+    selected_table = forms.ModelChoiceField(
+        queryset=None,  # set in __init__
+        widget=forms.RadioSelect,
+        error_messages={"invalid_choice": "That table is no longer available."},
+    )
+
+    def __init__(self, *args, restaurant_id, available_tables, **kwargs):
+        super().__init__(*args, restaurant_id=restaurant_id, **kwargs)
+        self.fields["selected_table"].queryset = available_tables
+
+    def clean_reservation_date(self):
+        value = self.cleaned_data["reservation_date"]
+        if value < date.today():
+            raise forms.ValidationError("Reservation date cannot be in the past.")
+        return value

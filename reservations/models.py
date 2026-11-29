@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 
 
@@ -26,6 +27,14 @@ class TimeSlot(models.Model):
 class Reservation(models.Model):
     """Reservation details of a user."""
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["table", "date", "time_slot"],
+                name="unique_table_booking",
+            ),
+        ]
+
     table = models.ForeignKey(
         Table,
         on_delete=models.CASCADE,
@@ -35,6 +44,6 @@ class Reservation(models.Model):
         on_delete=models.CASCADE,
     )
     date = models.DateField()
-    booker = models.EmailField()
+    booker = models.ForeignKey(User, on_delete=models.CASCADE)
     customer_count = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
