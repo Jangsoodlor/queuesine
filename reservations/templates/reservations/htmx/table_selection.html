@@ -1,6 +1,6 @@
 {% if available_tables %}
   <!-- Wrap in a standard form -->
-  <form action="" method="post">
+  <form action="{% url 'reservations:saved' %}" method="post">
     {% csrf_token %}
     <div class="row g-3 mb-4">
       {% for table in available_tables %}

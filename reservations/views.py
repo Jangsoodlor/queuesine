@@ -15,6 +15,20 @@ GUEST_CHOICES = {
 }
 
 
+def select_table_page(request, restaurant_id: int):
+    """Renders the select_table_view page.
+
+    This page contains 2 HTMX elements: the query bar and the table selection.
+
+    :param request: Request (GET)
+    :param restaurant_id: Restaurant's ID
+    :return: renders the select_table page.
+    """
+    context = {"restaurant_id": restaurant_id}
+
+    return render(request, "reservations/select_table.html", context=context)
+
+
 def query_bar(request, restaurant_id: int):
     """Renders the query bar
 
@@ -39,11 +53,20 @@ def query_bar(request, restaurant_id: int):
         "selected_time": request.POST.get("selected_time", ""),
     }
     response = render(request, "reservations/htmx/query_bar.html", context)
-    response["HX-Trigger"] = "newQuery"
+
+    if request.method == "POST":
+        response["HX-Trigger"] = "newQuery"
     return response
 
 
 def table_selection(request, restaurant_id: int):
+    """Renders the table selection form.
+
+    :param request: Request (GET) including context about reservation date,
+    party size, and selected time
+    :param restaurant_id: restaurant's id
+    :return: the selection form
+    """
     reservation_date = request.GET.get("reservation_date", "")
     selected_party_size = request.GET.get("party_size", "2")
     selected_time = request.GET.get("selected_time", "")
@@ -65,15 +88,5 @@ def table_selection(request, restaurant_id: int):
     return render(request, "reservations/htmx/table_selection.html", context)
 
 
-def select_table(request, restaurant_id: int):
-    """Renders the select_table page.
-
-    This page contains 2 HTMX elements: the query bar and the table selection.
-
-    :param request: Request (GET)
-    :param restaurant_id: Restaurant's ID
-    :return: renders the select_table page.
-    """
-    context = {"restaurant_id": restaurant_id}
-
-    return render(request, "reservations/select_table.html", context=context)
+def save_reservation(request):
+    return render(request, "reservations/table_booked.html")

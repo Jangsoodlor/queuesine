@@ -14,6 +14,11 @@ htmx_urlpatterns = [
 ]
 
 urlpatterns = [
-    path("reserve/<int:restaurant_id>/", views.select_table, name="select_table"),
+    path(
+        "reserve/<int:restaurant_id>/",
+        views.select_table_page,
+        name="select_table_page",
+    ),
+    path("reserve/saved", views.save_reservation, name="saved"),
     path("htmx/", include(htmx_urlpatterns)),
 ]

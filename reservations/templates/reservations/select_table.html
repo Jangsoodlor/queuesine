@@ -9,7 +9,7 @@
     <p>Loading query bar</p>
   </div>
   <div hx-get="{% url 'reservations:table_selection' restaurant_id %}"
-       hx-trigger="load, newQuery from:body"
+       hx-trigger="newQuery from:body"
        hx-include="#query-bar"
        hx-swap="innerHTML"></div>
 {% endblock %}
