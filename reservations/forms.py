@@ -1,6 +1,38 @@
+# reservations/forms.py
+from datetime import date
 from django import forms
+from .models import TimeSlot
+
+GUEST_CHOICES = {
+    "1": "1 person",
+    "2": "2 people",
+    "3": "3 people",
+    "4": "4 people",
+    "5": "5 people",
+    "6": "6 people",
+    "7": "7+ people",
+}
 
 
-class ReservationForm(forms.Form):
-    date = forms.DateField(label="Select Date")
-    time = forms.TimeField(label="Select Time")
+class AvailabilityQueryForm(forms.Form):
+    reservation_date = forms.DateField(
+        initial=date.today,
+        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),
+    )
+    time_slot = forms.ModelChoiceField(
+        queryset=TimeSlot.objects.none(),
+        empty_label=None,
+        widget=forms.Select(attrs={"class": "form-select"}),
+    )
+    party_size = forms.ChoiceField(
+        choices=GUEST_CHOICES.items(),
+        initial="2",
+        widget=forms.Select(attrs={"class": "form-select"}),
+    )
+
+    def __init__(self, *args, restaurant_id, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["time_slot"].queryset = TimeSlot.objects.filter(
+            restaurant=restaurant_id
+        )
+        self.fields["time_slot"].label_from_instance = lambda ts: ts.time_slot

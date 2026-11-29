@@ -1,15 +1,25 @@
 {% extends 'base_template.html' %}
 {% block content %}
-  <div id="bar"
-       class="mb-10"
-       hx-get="{% url 'reservations:query_bar' restaurant_id %}"
-       hx-trigger="load"
-       hx-target="#bar"
-       hx-swap="outerHTML">
-    <p>Loading query bar</p>
+  <form id="query-bar"
+        class="d-flex flex-wrap gap-2 pb-3 mb-4"
+        hx-get="{% url 'reservations:table_selection' restaurant_id %}"
+        hx-target="#table-selection"
+        hx-swap="innerHTML">
+    <div class="input-group w-auto">
+      <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+      {{ form.reservation_date }}
+    </div>
+    <div class="input-group w-auto">
+      <span class="input-group-text"><i class="bi bi-clock"></i></span>
+      {{ form.time_slot }}
+    </div>
+    <div class="input-group w-auto">
+      <span class="input-group-text"><i class="bi bi-person"></i></span>
+      {{ form.party_size }}
+    </div>
+    <button type="submit" class="btn btn-primary px-4">Check Availability</button>
+  </form>
+  <div id="table-selection">
+    <p class="text-muted">Choose a date, time, and party size to see available tables.</p>
   </div>
-  <div hx-get="{% url 'reservations:table_selection' restaurant_id %}"
-       hx-trigger="newQuery from:body"
-       hx-include="#query-bar"
-       hx-swap="innerHTML"></div>
 {% endblock %}

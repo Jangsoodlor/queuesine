@@ -1,7 +1,14 @@
-{% if available_tables %}
+{% if form_errors %}
+  <div class="alert alert-warning">Please check your date, time, and party size.</div>
+{% elif available_tables %}
   <!-- Wrap in a standard form -->
   <form action="{% url 'reservations:saved' %}" method="post">
     {% csrf_token %}
+    <input type="hidden"
+           name="reservation_date"
+           value="{{ query.reservation_date|date:'Y-m-d' }}">
+    <input type="hidden" name="time_slot" value="{{ query.time_slot.pk }}">
+    <input type="hidden" name="party_size" value="{{ query.party_size }}">
     <div class="row g-3 mb-4">
       {% for table in available_tables %}
         <div class="col-12 col-md-6 col-lg-4">
@@ -28,12 +35,5 @@
     <button type="submit" class="btn btn-primary">Submit Selection</button>
   </form>
 {% else %}
-  <div class="alert alert-info">
-    {% if messages %}
-      {% for message in messages %}
-        <div id="alert-{{ message.tags }}">{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-    No tables available for the selected date, time, and party size.
-  </div>
+  <div class="alert alert-info">No tables available for the selected date, time, and party size.</div>
 {% endif %}
