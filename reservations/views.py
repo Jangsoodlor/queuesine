@@ -1,8 +1,10 @@
 from django.shortcuts import render
 from .models import Table, Reservation
 from .forms import AvailabilityQueryForm
+from django.contrib.auth.decorators import login_required
 
 
+@login_required
 def select_table_page(request, restaurant_id: int):
     form = AvailabilityQueryForm(restaurant_id=restaurant_id)
     return render(

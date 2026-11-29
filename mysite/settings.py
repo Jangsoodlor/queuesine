@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "mysite",
     "restaurants",
     "reservations",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -121,3 +122,6 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+LOGIN_REDIRECT_URL = "restaurants:restaurant_index"
+LOGOUT_REDIRECT_URL = "restaurants:restaurant_index"
