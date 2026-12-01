@@ -20,4 +20,5 @@ urlpatterns = [
     ),
     path("<int:restaurant_id>/saved", views.SaveReservation.as_view(), name="saved"),
     path("htmx/", include(htmx_urlpatterns)),
+    path("", views.ReservationListView.as_view(), name="reservation_list"),
 ]

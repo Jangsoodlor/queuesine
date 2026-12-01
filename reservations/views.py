@@ -1,10 +1,11 @@
 from collections.abc import Collection
 
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db import IntegrityError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
+from django.views.generic import ListView
 
 from restaurants.models import Restaurant
 
@@ -32,11 +33,11 @@ def get_available_tables(restaurant_id: int, data: Collection):
 
 @login_required
 def select_table_page(request, restaurant_id: int):
-    """_summary_
+    """TODO: rename this method.
 
     :param request: Django's request
     :param restaurant_id: The restaurant's ID
-    :return: _description_
+    :return: the table selection page
     """
     form = AvailabilityQueryForm(restaurant_id=restaurant_id)
     return render(
@@ -79,7 +80,7 @@ def table_selection(request, restaurant_id: int):
     )
 
 
-class SaveReservation(View, LoginRequiredMixin):
+class SaveReservation(LoginRequiredMixin, View):
     """Save the reservation once the table is selected."""
 
     def post(self, request, restaurant_id):
@@ -110,4 +111,17 @@ class SaveReservation(View, LoginRequiredMixin):
             except IntegrityError:
                 form.add_error("selected_table", "Sorry, that table was just booked.")
 
-        return render(request, "reservations/table_booked.html")
+        return render(request, "reservations/reservation_success.html")
+
+
+class ReservationListView(LoginRequiredMixin, ListView):
+    model = Reservation
+    paginate_by = 50
+    ordering = ["-date", "-created_at"]
+    template_name = "reservations/list.html"
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if self.request.user.is_staff:
+            return qs
+        return qs.filter(booker=self.request.user)
