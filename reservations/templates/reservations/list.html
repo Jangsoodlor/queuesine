@@ -1,25 +1,49 @@
 {% extends 'base_template.html' %}
 {% block content %}
-  <table>
-    <tr>
-      <th>table</th>
-      <th>date</th>
-      <th>time_slot</th>
-      <th>booker</th>
-      <th>customer_count</th>
-      <th>created_at</th>
-    </tr>
-    {% for r in object_list %}
+  {% if reservation_list %}
+    <table class="table">
       <tr>
-        <td>{{ r.table }}</td>
-        <td>{{ r.date }}</td>
-        <td>{{ r.time_slot }}</td>
-        <td>{{ r.booker }}</td>
-        <td>{{ r.customer_count }}</td>
-        <td>{{ r.created_at }}</td>
+        <thead>
+          {% if user.is_staff %}
+            <th>ID</th>
+          {% endif %}
+          <th>Booker</th>
+          <th>Restaurant</th>
+          <th>Table</th>
+          <th>Date</th>
+          <th>Time Slot</th>
+          <th># Guests</th>
+          <th>Created At</th>
+        </thead>
       </tr>
-    {% endfor %}
-  </table>
+      <tbody>
+        {% for r in object_list %}
+          <tr>
+            {% if user.is_staff %}
+              <td>{{ r.pk }}</td>
+            {% endif %}
+            <td>{{ r.booker }}</td>
+            {% with name=r.time_slot.restaurant.name %}
+              <td>
+                {% if name|length > 20 %}
+                  {{ name|slice:":20" }}...
+                {% else %}
+                  {{ name }}
+                {% endif %}
+              </td>
+            {% endwith %}
+            <td>{{ r.table.name }}</td>
+            <td>{{ r.date }}</td>
+            <td>{{ r.time_slot.time_slot }}</td>
+            <td>{{ r.customer_count }}</td>
+            <td>{{ r.created_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-muted">No reservations found.</p>
+  {% endif %}
   {% if is_paginated %}
     <nav>
       <ul class="pagination">
