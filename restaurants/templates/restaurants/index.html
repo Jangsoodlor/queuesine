@@ -21,9 +21,8 @@
     </div>
     <div class="form-text">Press ENTER or click the search button to search.</div>
   </div>
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gx-1 gy-3"
-       id="restaurants"
+  <div id="restaurants"
        hx-get="{% url 'restaurants:restaurant_listing' %}"
        hx-trigger="load"
-       hx-target="#restaurants"></div>
+       hx-target="this"></div>
 {% endblock %}

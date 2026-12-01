@@ -1,0 +1,58 @@
+{% if is_paginated %}
+  <nav aria-label="Page navigation"
+       class="d-flex flex-column align-items-center gap-2 my-4"
+       hx-target="{{ target }}"
+       hx-swap="innerHTML">
+    <ul class="pagination justify-content-center mb-0">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link"
+             href="{{ listing_url }}?page=1"
+             hx-get="{{ listing_url }}?page=1">« First</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link"
+             href="{{ listing_url }}?page={{ page_obj.previous_page_number }}"
+             hx-get="{{ listing_url }}?page={{ page_obj.previous_page_number }}">Prev</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">« First</span></li>
+        <li class="page-item disabled"><span class="page-link">Prev</span></li>
+      {% endif %}
+      <li class="page-item active" aria-current="page">
+        <span class="page-link">{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+      </li>
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link"
+             href="{{ listing_url }}?page={{ page_obj.next_page_number }}"
+             hx-get="{{ listing_url }}?page={{ page_obj.next_page_number }}">Next</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link"
+             href="{{ listing_url }}?page={{ paginator.num_pages }}"
+             hx-get="{{ listing_url }}?page={{ paginator.num_pages }}">Last »</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        <li class="page-item disabled"><span class="page-link">Last »</span></li>
+      {% endif %}
+    </ul>
+    <form hx-get="{{ listing_url }}" class="d-flex align-items-center gap-2">
+      {% for key, value in request.GET.items %}
+        {% if key != "page" %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endif %}
+      {% endfor %}
+      <label for="page-jump" class="form-label mb-0 small text-muted">Go to page</label>
+      <input type="number"
+             id="page-jump"
+             name="page"
+             min="1"
+             max="{{ paginator.num_pages }}"
+             value="{{ page_obj.number }}"
+             class="form-control form-control-sm w-auto">
+      <button type="submit" class="btn btn-sm btn-outline-primary">Go</button>
+    </form>
+  </nav>
+{% endif %}
