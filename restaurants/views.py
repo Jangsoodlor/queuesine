@@ -1,4 +1,4 @@
-from django.views import generic
+from django.views.generic import DetailView, ListView
 from .models import Restaurant, Menu
 from django.shortcuts import render
 
@@ -7,16 +7,27 @@ def restaurant_index(request):
     return render(request, "restaurants/index.html")
 
 
-class RestaurantDetailView(generic.DetailView):
+class RestaurantDetailView(DetailView):
     model = Restaurant
     template_name = "restaurants/detail.html"
 
 
-def menu_listing(request, pk: int):
-    context = {"menus": Menu.objects.filter(restaurant_id=pk)}
-    return render(request, "restaurants/htmx/menu_listing.html", context)
+class MenuListView(ListView):
+    model = Menu
+    template_name = "restaurants/htmx/menu_listing.html"
+    context_object_name = "menus"
+
+    def get_queryset(self):
+        return Menu.objects.filter(restaurant_id=self.kwargs.get("restaurant_pk"))
 
 
-def restaurant_listing(request):
-    context = {"restaurants": Restaurant.objects.all()}
-    return render(request, "restaurants/htmx/restaurant_listing.html", context)
+class RestaurantListView(ListView):
+    model = Restaurant
+    template_name = "restaurants/htmx/restaurant_listing.html"
+    context_object_name = "restaurants"
+
+    def get_queryset(self):
+        search = self.request.GET.get("restaurant_search", "").strip()
+        if not search:
+            return super().get_queryset()
+        return super().get_queryset().filter(name__icontains=search)

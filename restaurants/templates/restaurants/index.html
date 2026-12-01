@@ -4,15 +4,22 @@
   <p>Simple restaurant reservation app written in Django + Bootstrap + HTMX.</p>
   <div class="mb-3">
     <div class="input-group">
-      <span class="input-group-text bg-white">
-        <i class="bi bi-search"></i>
-      </span>
-      <input type="search"
-             id="restaurantSearch"
-             class="form-control"
-             placeholder="Search restaurant name (Regex supported)" />
+      <form class="input-group"
+            hx-get="{% url 'restaurants:restaurant_listing' %}"
+            hx-trigger="submit"
+            hx-target="#restaurants">
+        <input type="search"
+               id="restaurantSearch"
+               name="restaurant_search"
+               class="form-control"
+               placeholder="Search restaurants..."
+               aria-label="Search restaurants">
+        <button class="btn btn-primary" type="submit" id="restaurantSearchBtn">
+          <i class="bi bi-search"></i> Search
+        </button>
+      </form>
     </div>
-    <div class="form-text">Supports regex patterns</div>
+    <div class="form-text">Press ENTER or click the search button to search.</div>
   </div>
   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gx-1 gy-3"
        id="restaurants"

@@ -5,8 +5,10 @@ from . import views
 app_name = "restaurants"
 
 htmx_urlpatterns = [
-    path("<int:pk>/menus/", views.menu_listing, name="menu_listing"),
-    path("restaurants/", views.restaurant_listing, name="restaurant_listing"),
+    path(
+        "<int:restaurant_pk>/menus/", views.MenuListView.as_view(), name="menu_listing"
+    ),
+    path("restaurants/", views.RestaurantListView.as_view(), name="restaurant_listing"),
 ]
 
 urlpatterns = [
