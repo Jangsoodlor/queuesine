@@ -1,3 +1,5 @@
+"""A pagination controller for HTMX pages"""
+
 from django import template
 
 register = template.Library()

@@ -1,3 +1,6 @@
+"""A template tag that loads the image of the card,
+or use default image if there is none."""
+
 from django import template
 from django.templatetags.static import static
 

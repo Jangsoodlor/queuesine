@@ -17,6 +17,12 @@ GUEST_CHOICES = {
 
 
 class AvailabilityQueryForm(forms.Form):
+    """A form for querying table availability with reservation date, time slot,
+    and party size.
+
+    :param forms: Django's Forms.
+    """
+
     reservation_date = forms.DateField(
         initial=date.today,
         widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),
@@ -41,7 +47,9 @@ class AvailabilityQueryForm(forms.Form):
 
 
 class TableSelectionForm(AvailabilityQueryForm):
-    """Step 2: hidden query fields + the chosen table."""
+    """The form for table selection, for the specified date, time slot, and party size
+    from AvailabilityQueryForm.
+    """
 
     selected_table = forms.ModelChoiceField(
         queryset=None,  # set in __init__

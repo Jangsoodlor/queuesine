@@ -32,8 +32,8 @@ def get_available_tables(restaurant_id: int, data: Collection):
 
 
 @login_required
-def select_table_page(request, restaurant_id: int):
-    """TODO: rename this method.
+def reserve_restaurant(request, restaurant_id: int):
+    """Loads the reserve restaurant page.
 
     :param request: Django's request
     :param restaurant_id: The restaurant's ID
@@ -42,14 +42,14 @@ def select_table_page(request, restaurant_id: int):
     form = AvailabilityQueryForm(restaurant_id=restaurant_id)
     return render(
         request,
-        "reservations/select_table.html",
+        "reservations/reserve_restaurant.html",
         {"restaurant_id": restaurant_id, "form": form},
     )
 
 
 def table_selection(request, restaurant_id: int):
-    """An HTMX function for rendering the table collection component.
-    The component will be rendered the user sent availability query.
+    """An HTMX function for rendering the table selection component.
+    The component will be rendered the once user sent availability query.
 
     :param request: Django's request
     :param restaurant_id: The restaurant's ID
@@ -115,6 +115,13 @@ class SaveReservation(LoginRequiredMixin, View):
 
 
 class ReservationListView(LoginRequiredMixin, ListView):
+    """Lists all reservations made by the user currently logged in. And all
+    reservations made by any user if logged in as staff.
+
+    :param LoginRequiredMixin: A login is required to access this view.
+    :param ListView: Django's list view.
+    """
+
     model = Reservation
     paginate_by = 50
     ordering = ["-date", "-created_at"]

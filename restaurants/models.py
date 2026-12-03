@@ -3,6 +3,8 @@ from django.db import models
 
 
 class Restaurant(models.Model):
+    """The Restaurant model, with each field mapped to the CSV data."""
+
     name = models.CharField(max_length=255)
     description = models.CharField(max_length=1000, blank=True, null=True)
     address = models.CharField(max_length=1000)
@@ -13,6 +15,8 @@ class Restaurant(models.Model):
 
 
 class Menu(models.Model):
+    """The Menu model, with fields mapped to the CSV data."""
+
     name = models.CharField(max_length=255)
     description = models.CharField(max_length=1000, blank=True, null=True)
     price = models.FloatField()

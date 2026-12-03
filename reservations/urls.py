@@ -15,7 +15,7 @@ htmx_urlpatterns = [
 urlpatterns = [
     path(
         "reserve/<int:restaurant_id>/",
-        views.select_table_page,
+        views.reserve_restaurant,
         name="select_table_page",
     ),
     path("<int:restaurant_id>/saved", views.SaveReservation.as_view(), name="saved"),
