@@ -17,9 +17,11 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("", RedirectView.as_view(url="/restaurants/", permanent=False)),
     path("restaurants/", include("restaurants.urls")),
     path("reservations/", include("reservations.urls")),
     path("accounts/", include("django.contrib.auth.urls")),

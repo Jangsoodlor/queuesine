@@ -17,12 +17,17 @@ This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/da
     pip install -r requirements.txt
     ```
 
+1. Install [PostgreSQL](https://www.postgresql.org/)
+
+1. Copy `.env.example` to `.env` and enter your PostgreSQL configuration
+
+1. Download [compiled Bootstrap bundle](https://getbootstrap.com/docs/5.3/getting-started/download/) and extract it to `static` directory
+
 1. Make database migrations and migrate your database.
     ```bash
     python manage.py makemigrations
     python manage.py migrate
     ```
-1. Download [compiled Bootstrap bundle](https://getbootstrap.com/docs/5.3/getting-started/download/) and extract it to `./static` directory
 
 1. [Optional] Seed initial data
     ```bash
@@ -30,8 +35,13 @@ This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/da
     ```
 
 1. Run Django
+    Development server:
     ```bash
     python manage.py runserver
     ```
+    Production:
+    ```bash
+    gunicorn mysite.wsgi
+    ```
 
-1. Visit `localhost:8000/restaurants` and enjoy!
+1. Visit `http://localhost:8000` and enjoy!
