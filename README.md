@@ -4,6 +4,8 @@ Simple restaurant reservation app written in Django + Bootstrap + HTMX.
 
 This project is intended to be used as a part of my senior project, replacing [restaurant-pos](https://github.com/Jangsoodlor/restaurant-pos) due to changes to the senior project's scope and requirements.
 
+This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/datasets/graphquest/restaurant-menu-items) dataset
+
 ## Installation
 
 1. Clone or download this repository
@@ -20,7 +22,7 @@ This project is intended to be used as a part of my senior project, replacing [r
     python manage.py makemigrations
     python manage.py migrate
     ```
-1. Download [compiled Bootstrap bundle](https://www.kaggle.com/datasets/graphquest/restaurant-menu-items) and extract it to `./static` directory
+1. Download [compiled Bootstrap bundle](https://getbootstrap.com/docs/5.3/getting-started/download/) and extract it to `./static` directory
 
 1. [Optional] Seed initial data
     ```bash

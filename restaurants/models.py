@@ -10,7 +10,7 @@ class Restaurant(models.Model):
     address = models.CharField(max_length=1000)
     latitude = models.FloatField()
     longitude = models.FloatField()
-    image = models.URLField(blank=True, null=True)
+    image = models.URLField(max_length=1000, blank=True, null=True)
     city = models.CharField(max_length=255)
 
 
@@ -22,4 +22,4 @@ class Menu(models.Model):
     price = models.FloatField()
     restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE)
     category = models.CharField(max_length=255)
-    image = models.URLField(blank=True, null=True)
+    image = models.URLField(max_length=1000, blank=True, null=True)
