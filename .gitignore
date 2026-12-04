@@ -223,3 +223,6 @@ credentials.csv
 /static/css
 /static/js
 migrations/
+staticfiles/
+node_modules/
+pnpm-lock.yaml

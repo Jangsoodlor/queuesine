@@ -1,0 +1,22 @@
+{
+  "name": "queuesine",
+  "version": "1.0.0",
+  "description": "Simple restaurant reservation app written in Django + Bootstrap + HTMX.",
+  "private": true,
+  "author": "Jangsoodlor",
+  "license": "BSD-3-Clause-No-Nuclear-License",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "dependencies": {
+    "bootstrap": "5.2.3",
+    "bootstrap-icons": "1.13.1",
+    "htmx.org": "1.9.10"
+  }
+}

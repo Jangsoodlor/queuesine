@@ -8,20 +8,25 @@ This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/da
 
 ## Installation
 
+### Prerequisites
+
+- [Python](https://www.python.org/)
+- [pnpm](https://pnpm.io/) (for managing Bootstrap and HTMX dependencies)
+- [PostgreSQL](https://www.postgresql.org/)
+
+### Installation Steps
+
 1. Clone or download this repository
 
-1. [Optional] Create a virtual environment for this project and activate it ([how?](https://docs.python.org/3/library/venv.html))
+1. *Optional:* Create a virtual environment for this project and activate it ([how?](https://docs.python.org/3/library/venv.html))
 
 1. Install required packages
     ```bash
     pip install -r requirements.txt
+    pnpm install
     ```
 
-1. Install [PostgreSQL](https://www.postgresql.org/)
-
 1. Copy `.env.example` to `.env` and enter your PostgreSQL configuration
-
-1. Download [compiled Bootstrap bundle](https://getbootstrap.com/docs/5.3/getting-started/download/) and extract it to `static` directory
 
 1. Make database migrations and migrate your database.
     ```bash
@@ -29,9 +34,14 @@ This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/da
     python manage.py migrate
     ```
 
-1. [Optional] Seed initial data
+1. *Optional:* Seed initial data
     ```bash
     python manage.py seed --limit=50
+    ```
+
+1. Configure [WhiteNoise](https://whitenoise.readthedocs.io/en/stable/index.html#) static files
+    ```bash
+    python manage.py collectstatic
     ```
 
 1. Run Django
@@ -39,7 +49,7 @@ This project uses [GraphQuest's Restaurant Menu Items](https://www.kaggle.com/da
     ```bash
     python manage.py runserver
     ```
-    Production:
+    Production (with [gunicorn](https://gunicorn.org/quickstart/)):
     ```bash
     gunicorn mysite.wsgi
     ```
