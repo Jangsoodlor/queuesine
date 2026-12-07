@@ -38,9 +38,9 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS(f"Reading CSV from {file_path}..."))
 
-        self._seed_restaurants(file_path, limit)
-        self._seed_menus(file_path, limit)
-        self._seed_tables()
+        # self._seed_restaurants(file_path, limit)
+        # self._seed_menus(file_path, limit)
+        # self._seed_tables()
         self._seed_available_time()
 
     def print_seed_success(self, model: str, created_count: int, updated_count: int):

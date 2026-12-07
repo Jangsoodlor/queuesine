@@ -3,4 +3,4 @@ djlint
 psycopg[binary,pool]>=3.1.12
 python-dotenv>=1.2.4
 gunicorn>=27.0
-whitenoise>=6.12
+whitenoise[brotli]>=6.12
